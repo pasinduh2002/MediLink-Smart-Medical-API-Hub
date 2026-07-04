@@ -3,96 +3,166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MediLink API Hub</title>
-
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
-
+  <meta name="description" content="MediLink is a premium healthcare integration dashboard for patients, labs, and pharmacies." />
+  <meta name="theme-color" content="#07111f" />
+  <title>MediLink - Healthcare Operations Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <header class="header">
-    <h1 class="logo">MediLink API Hub</h1>
-    <p class="tagline">Bridging healthcare services seamlessly</p>
+<body data-api-base="http://localhost:9090">
+  <div class="backdrop backdrop-a" aria-hidden="true"></div>
+  <div class="backdrop backdrop-b" aria-hidden="true"></div>
+  <div class="backdrop backdrop-c" aria-hidden="true"></div>
+
+  <header class="shell shell-header">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div>
+        <p class="eyebrow">Cloud-native healthcare integration</p>
+        <h1>MediLink</h1>
+      </div>
+      <div class="status-pill" id="healthStatus">System warming up</div>
+    </div>
+
+    <div class="hero-grid">
+      <section class="hero-copy panel panel-loud">
+        <p class="section-kicker">Operations cockpit</p>
+        <h2>Clinical data, pharmacy stock, and diagnostics in one orchestrated interface.</h2>
+        <p class="lead">
+          MediLink turns a fragmented healthcare stack into a focused command center.
+          Pull live JSON from each Ballerina service and inspect the response in a premium, low-friction workspace.
+        </p>
+
+        <div class="hero-actions">
+          <button class="action action-primary" id="syncAllBtn" type="button">Sync all services</button>
+          <button class="action action-ghost" id="healthBtn" type="button">Check gateway health</button>
+        </div>
+
+        <div class="mini-stats" aria-label="Platform highlights">
+          <article>
+            <span>3</span>
+            <p>Connected service domains</p>
+          </article>
+          <article>
+            <span>REST</span>
+            <p>Unified API surface</p>
+          </article>
+          <article>
+            <span>TS</span>
+            <p>Typed frontend orchestration</p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="hero-visual panel">
+        <div class="radar">
+          <div class="radar-core"></div>
+          <div class="radar-orbit orbit-1"></div>
+          <div class="radar-orbit orbit-2"></div>
+          <div class="radar-orbit orbit-3"></div>
+          <div class="radar-node node-patient">Patient</div>
+          <div class="radar-node node-lab">Lab</div>
+          <div class="radar-node node-pharmacy">Pharmacy</div>
+        </div>
+        <div class="visual-caption">
+          <span id="clock">--:--:--</span>
+          <p>Live gateway coordination</p>
+        </div>
+      </aside>
+    </div>
   </header>
 
-  <main class="container" role="main">
-    <section aria-labelledby="patient-service-title" class="service-card">
-      <h2 id="patient-service-title" class="service-title">🩺 Patient Service</h2>
-      <p class="service-desc">Retrieve and manage patient information effortlessly.</p>
-      <button class="btn" id="btn-patient" aria-live="polite" aria-busy="false">Fetch Patients</button>
-      <pre class="result" id="patientResult" aria-live="polite"></pre>
+  <main class="shell shell-main">
+    <section class="panel overview-panel">
+      <div>
+        <p class="section-kicker">Built for signal</p>
+        <h2>Every panel is tuned to remove clutter and keep clinical intent visible.</h2>
+      </div>
+      <div class="overview-line">
+        <span></span>
+        <p>Read the response, compare the payloads, and keep the workflow moving without leaving the dashboard.</p>
+      </div>
     </section>
 
-    <section aria-labelledby="lab-service-title" class="service-card">
-      <h2 id="lab-service-title" class="service-title">🧪 Lab Service</h2>
-      <p class="service-desc">Access real-time lab reports and statuses.</p>
-      <button class="btn" id="btn-lab" aria-live="polite" aria-busy="false">Fetch Lab Reports</button>
-      <pre class="result" id="labResult" aria-live="polite"></pre>
-    </section>
+    <section class="service-grid" aria-label="Service consoles">
+      <article class="panel service-card service-snapshot">
+        <div class="service-head">
+          <div>
+            <p class="card-kicker">Database snapshot</p>
+            <h3>Unified data store</h3>
+          </div>
+          <span class="service-badge">DB</span>
+        </div>
+        <p class="service-text">Inspect the full local database powering MediLink from one fast, central endpoint.</p>
+        <div class="service-actions">
+          <button class="action action-primary" id="btn-snapshot" type="button">Load snapshot</button>
+          <span class="service-note">GET /api/snapshot</span>
+        </div>
+        <pre class="response" id="snapshotResult" data-empty="Database snapshot will appear here." aria-live="polite"></pre>
+      </article>
 
-    <section aria-labelledby="pharmacy-service-title" class="service-card">
-      <h2 id="pharmacy-service-title" class="service-title">💊 Pharmacy Service</h2>
-      <p class="service-desc">Check medicine availability and stock levels.</p>
-      <button class="btn" id="btn-pharmacy" aria-live="polite" aria-busy="false">Fetch Medicines</button>
-      <pre class="result" id="pharmacyResult" aria-live="polite"></pre>
+      <article class="panel service-card service-patient">
+        <div class="service-head">
+          <div>
+            <p class="card-kicker">Patient intelligence</p>
+            <h3>Patient service</h3>
+          </div>
+          <span class="service-badge">Core</span>
+        </div>
+        <p class="service-text">Inspect patient records with a calm, precise layout that keeps core context close at hand.</p>
+        <div class="service-actions">
+          <button class="action action-primary" id="btn-patient" type="button">Fetch patients</button>
+          <span class="service-note">GET /api/hub/patients</span>
+        </div>
+        <pre class="response" id="patientResult" data-empty="Patient data will appear here." aria-live="polite"></pre>
+      </article>
+
+      <article class="panel service-card service-lab">
+        <div class="service-head">
+          <div>
+            <p class="card-kicker">Diagnostics stream</p>
+            <h3>Lab service</h3>
+          </div>
+          <span class="service-badge">Sync</span>
+        </div>
+        <p class="service-text">Monitor lab report payloads with strong contrast, subtle hierarchy, and direct action states.</p>
+        <div class="service-actions">
+          <button class="action action-primary" id="btn-lab" type="button">Fetch lab reports</button>
+          <span class="service-note">GET /api/hub/labs</span>
+        </div>
+        <pre class="response" id="labResult" data-empty="Lab report data will appear here." aria-live="polite"></pre>
+      </article>
+
+      <article class="panel service-card service-pharmacy">
+        <div class="service-head">
+          <div>
+            <p class="card-kicker">Inventory control</p>
+            <h3>Pharmacy service</h3>
+          </div>
+          <span class="service-badge">Stock</span>
+        </div>
+        <p class="service-text">Track medicine availability in a highly readable card built for quick triage and inventory checks.</p>
+        <div class="service-actions">
+          <button class="action action-primary" id="btn-pharmacy" type="button">Fetch medicines</button>
+          <span class="service-note">GET /api/hub/pharmacy</span>
+        </div>
+        <pre class="response" id="pharmacyResult" data-empty="Pharmacy data will appear here." aria-live="polite"></pre>
+      </article>
     </section>
   </main>
 
-  <div id="toast" role="alert" aria-live="assertive" aria-atomic="true" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <footer class="footer">
-    <p>© 2025 MediLink Team. Powered by Ballerina Runtime.</p>
+  <footer class="shell shell-footer">
+    <p>Powered by Ballerina on the backend and TypeScript on the interface.</p>
   </footer>
 
-  <script>
-    const toast = document.getElementById('toast');
-
-    function showToast(message, type = 'info') {
-      toast.textContent = message;
-      toast.className = 'toast show ' + type;
-      setTimeout(() => {
-        toast.className = 'toast';
-      }, 4000);
-    }
-
-    async function fetchData(url, outputId, btn) {
-      const output = document.getElementById(outputId);
-      btn.disabled = true;
-      btn.setAttribute('aria-busy', 'true');
-      output.textContent = '';
-      showToast('Loading data...', 'info');
-      try {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error(`Error: ${response.status} ${response.statusText}`);
-        const data = await response.json();
-        output.textContent = JSON.stringify(data, null, 2);
-        showToast('Data loaded successfully!', 'success');
-      } catch (error) {
-        output.textContent = error.message;
-        showToast(error.message, 'error');
-      } finally {
-        btn.disabled = false;
-        btn.setAttribute('aria-busy', 'false');
-      }
-    }
-
-   // Updated to work with local development + Netlify deployment
-const API_BASE_URL = window.location.hostname === 'localhost' 
-    ? 'http://localhost:9090'  // Local development
-    : 'https://your-netlify-app.netlify.app'; // Netlify production
-
-document.getElementById('btn-patient').addEventListener('click', function() {
-    fetchData(API_BASE_URL + '/api/hub/patients', 'patientResult', this);
-});
-
-document.getElementById('btn-lab').addEventListener('click', function() {
-    fetchData(API_BASE_URL + '/api/hub/labs', 'labResult', this);
-});
-
-document.getElementById('btn-pharmacy').addEventListener('click', function() {
-    fetchData(API_BASE_URL + '/api/hub/pharmacy', 'pharmacyResult', this);
-});
-  </script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

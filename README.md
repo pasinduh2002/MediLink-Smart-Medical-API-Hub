@@ -1,68 +1,103 @@
-# 🏥 MediLink – Smart Medical API Hub
-### **Unified Healthcare Integration Platform**
+# MediLink - Smart Medical API Hub
 
 [![Language: Ballerina](https://img.shields.io/badge/Language-Ballerina-green.svg)](https://ballerina.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)]()
 [![Domain](https://img.shields.io/badge/Domain-Healthcare%20IT-red.svg)]()
 
-**MediLink** is a cloud-native healthcare integration platform built using **Ballerina**. It serves as a centralized hub to streamline communication between patients, diagnostic laboratories, and pharmacies, ensuring that critical medical data flows seamlessly across the healthcare ecosystem.
+MediLink is a cloud-native healthcare integration platform built with Ballerina. It acts as a centralized API hub that connects patients, diagnostic laboratories, and pharmacies so critical medical data can move smoothly across the healthcare ecosystem.
 
----
+The current implementation includes a lightweight local database layer that powers the hub directly, so the API remains self-contained during development.
 
-## 🧠 The Problem
-In modern healthcare, hospitals, labs, and pharmacies often operate in **silos**. They use fragmented systems that don't talk to each other, leading to:
-* Critical delays in accessing patient history.
-* Manual errors in synchronizing lab results.
-* Inefficiencies in checking real-time pharmacy inventory.
+## The Problem
 
-## 💡 The Solution
-MediLink solves this by integrating these disparate services into a **unified API hub**. By leveraging Ballerina’s powerful integration capabilities, MediLink simplifies data access, enhances interoperability, and ultimately improves the speed and quality of patient care.
+In modern healthcare, hospitals, labs, and pharmacies often operate in silos. Fragmented systems create delays and make it harder to coordinate care.
 
----
+Common issues include:
 
-## ✨ Key Features
-* **Patient Record Retrieval:** Instantly access unified patient history across different departments.
-* **Lab Report Sync:** Automated synchronization of diagnostic data between labs and clinical records.
-* **Real-time Pharmacy Inventory:** Check medication availability across connected pharmacy networks.
-* **Secure Endpoints:** Built-in support for secure data transmission (JWT integration planned).
-* **Cloud-Native Observability:** Integrated logging and metrics for easy debugging and system health monitoring.
+- Delays in accessing patient history
+- Manual errors when syncing lab results
+- Difficulty checking real-time pharmacy inventory
 
----
+## The Solution
 
-## 🛠️ Built With
-* **Ballerina:** A cloud-native programming language designed for integration.
-* **JSON/REST:** Standardized data formats for cross-platform compatibility.
-* **JWT (Future):** Planned for enterprise-grade security and authentication.
+MediLink solves this by unifying these services behind a single API layer. With Ballerina's integration-focused language features, the platform simplifies data access, improves interoperability, and helps healthcare teams respond faster.
 
+## Key Features
 
+- Patient record retrieval across connected departments
+- Lab report synchronization between diagnostic systems and clinical records
+- Real-time pharmacy inventory checks across connected networks
+- A local database snapshot endpoint for inspecting the unified data store
+- Secure endpoints with JWT-based authentication planned for future releases
+- Cloud-native observability with logging and metrics for easier debugging
 
-## 📁 Project Structure
-```
-bash
-medilink-api-hub/
+## Built With
+
+- Ballerina for cloud-native service integration
+- JSON and REST for standardized API communication
+- JWT planned for future authentication and authorization
+
+## Project Structure
+
+```text
+MediLink-Smart-Medical-API-Hub/
 ├── ballerina/
-│   ├── main.bal                # Entry point for the API Hub
+│   ├── main.bal
+│   ├── database.bal
 │   ├── services/
-│   │   ├── patient_service.bal  # Logic for patient data management
-│   │   ├── lab_service.bal      # Integration with lab systems
-│   │   └── pharmacy_service.bal # Inventory and pharmacy logic
+│   │   ├── patient_service.bal
+│   │   ├── lab_service.bal
+│   │   └── pharmacy_service.bal
 │   └── utils/
-│       └── logger.bal           # Custom logging utility
+│       └── logger.bal
 ├── docs/
-│   └── architecture-diagram.pdf # System design overview
-├── README.md                   # Project documentation
-├── LICENSE                     # MIT License
-└── .gitignore                  # Git exclusion rules 
+├── frontend/
+│   ├── index.html
+│   ├── app.ts
+│   ├── app.js
+│   ├── tsconfig.json
+│   └── styles.css
+├── README.md
+└── LICENSE
+```
+
+## Quick Start (10 minute setup)
+
+1. Install prerequisites: `Node.js` (for frontend), `npm`, and optionally `Ballerina` and `Docker`.
+
+2. Run the one-command helper on Windows PowerShell to build frontend and get run instructions for the backend:
+
+```powershell
+.\scripts\run-local.ps1
+```
+
+3. If you have Ballerina installed, run the API hub locally from the repo root:
+
+```powershell
+bal run ballerina
+```
+
+4. Or build and run the backend with Docker:
+
+```powershell
+docker build -t medilink-hub -f ballerina/Dockerfile .
+docker run -p 9090:9090 medilink-hub
+```
+
+Notes:
+- The repository contains a ready snapshot at `ballerina/data.json` used for quick local development.
+- Frontend is scaffolded with Vite in the `frontend` folder; built assets are placed in `frontend/dist` and can be deployed to Netlify (see `netlify.toml`).
 
 
+## Contributors
 
-🤝 Contributors
-Pasindu Harsha 
+- Pasindu Harsha
 
-📜 License
-This project is licensed under the MIT License — see the LICENSE file for details.
+## License
 
-Developed with ❤️ by Pasindu Harsha Connecting healthcare systems through intelligent integration.
+This project is licensed under the MIT License. See the LICENSE file for details.
+
+Developed with love by Pasindu Harsha, connecting healthcare systems through intelligent integration.
 
 

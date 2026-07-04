@@ -5,57 +5,29 @@ listener http:Listener ep = new (9090); // Port 9090 = Centralized hub
 
 public service /api on ep {
     resource function get health() returns string {
-        return "MediLink API Hub is up and running!";
+        return "MediLink API Hub is up and running with local database support!";
     }
 
-    // Patient Service Gateway
+    resource function get snapshot(http:Caller caller, http:Request req) returns error? {
+        log:printInfo("Request received for full system snapshot");
+        check caller->respond(getSystemSnapshot());
+    }
+
+    // Patient data from the shared database layer
     resource function get hub/patients(http:Caller caller, http:Request req) returns error? {
-        log:printInfo("Request received for patient service");
-        http:Client patientClient = new ("localhost", 9091);
-        
-        var response = patientClient->/patients/getAll();
-        if response is error {
-            http:Response errorResponse = new;
-            errorResponse.statusCode = 500;
-            errorResponse.setPayload("Error: " + response.message());
-            check caller->respond(errorResponse);
-            return;
-        }
-        
-        check caller->respond(response);
+        log:printInfo("Request received for patient data");
+        check caller->respond(getPatients());
     }
 
-    // Lab Service Gateway
+    // Lab data from the shared database layer
     resource function get hub/labs(http:Caller caller, http:Request req) returns error? {
-        log:printInfo("Request received for lab service");
-        http:Client labClient = new ("localhost", 9092);
-        
-        var response = labClient->/labs/reports();
-        if response is error {
-            http:Response errorResponse = new;
-            errorResponse.statusCode = 500;
-            errorResponse.setPayload("Error: " + response.message());
-            check caller->respond(errorResponse);
-            return;
-        }
-        
-        check caller->respond(response);
+        log:printInfo("Request received for lab data");
+        check caller->respond(getLabReports());
     }
 
-    // Pharmacy Service Gateway
+    // Pharmacy data from the shared database layer
     resource function get hub/pharmacy(http:Caller caller, http:Request req) returns error? {
-        log:printInfo("Request received for pharmacy service");
-        http:Client pharmacyClient = new ("localhost", 9093);
-        
-        var response = pharmacyClient->/pharmacy/medicines();
-        if response is error {
-            http:Response errorResponse = new;
-            errorResponse.statusCode = 500;
-            errorResponse.setPayload("Error: " + response.message());
-            check caller->respond(errorResponse);
-            return;
-        }
-        
-        check caller->respond(response);
+        log:printInfo("Request received for pharmacy data");
+        check caller->respond(getMedicines());
     }
 }

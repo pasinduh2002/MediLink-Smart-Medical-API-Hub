@@ -9,5 +9,5 @@
     "noEmitOnError": false,
     "outDir": "."
   },
-  "include": ["app.ts"]
+  "include": ["src/main.ts"]
 }

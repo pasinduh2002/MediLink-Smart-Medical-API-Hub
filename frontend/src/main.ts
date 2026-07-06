@@ -1,6 +1,3 @@
-// Vite entry — copied logic from app.ts
-// Keeps runtime identical to the previous implementation.
-
 type ServiceKey = 'snapshot' | 'patients' | 'labs' | 'pharmacy';
 
 type ResultState = 'empty' | 'loading' | 'loaded' | 'error';
@@ -18,34 +15,36 @@ const healthStatus = document.getElementById('healthStatus') as HTMLDivElement |
 const clock = document.getElementById('clock') as HTMLSpanElement | null;
 const syncAllBtn = document.getElementById('syncAllBtn') as HTMLButtonElement | null;
 const healthBtn = document.getElementById('healthBtn') as HTMLButtonElement | null;
+const tokenSelect = document.getElementById('tokenSelect') as HTMLSelectElement | null;
+const authStatusPill = document.getElementById('authStatusPill') as HTMLSpanElement | null;
 
 const apiBaseUrl = body.dataset.apiBase?.trim() || (window.location.hostname === 'localhost' || window.location.protocol === 'file:'
-  ? 'http://localhost:9090'
-  : window.location.origin);
+  ? 'http://localhost:9090/api/v1'
+  : window.location.origin + '/api/v1');
 
 const services: Record<ServiceKey, ServiceConfig> = {
   snapshot: {
     buttonId: 'btn-snapshot',
     outputId: 'snapshotResult',
-    endpoint: '/api/snapshot',
+    endpoint: '/snapshot',
     label: 'Database snapshot'
   },
   patients: {
     buttonId: 'btn-patient',
     outputId: 'patientResult',
-    endpoint: '/api/hub/patients',
+    endpoint: '/hub/patients',
     label: 'Patients'
   },
   labs: {
     buttonId: 'btn-lab',
     outputId: 'labResult',
-    endpoint: '/api/hub/labs',
+    endpoint: '/hub/labs',
     label: 'Labs'
   },
   pharmacy: {
     buttonId: 'btn-pharmacy',
     outputId: 'pharmacyResult',
-    endpoint: '/api/hub/pharmacy',
+    endpoint: '/hub/pharmacy',
     label: 'Pharmacy'
   }
 };
@@ -84,6 +83,18 @@ function setButtonBusy(button: HTMLButtonElement, busy: boolean): void {
   button.setAttribute('aria-busy', String(busy));
 }
 
+// Security simulation helper
+function getAuthHeader(): Record<string, string> {
+  if (!tokenSelect) return {};
+  const val = tokenSelect.value;
+  if (val === 'valid') {
+    return { 'Authorization': 'Bearer medilink-jwt-token-example-12345' };
+  } else if (val === 'invalid') {
+    return { 'Authorization': 'Bearer bad-token' };
+  }
+  return {};
+}
+
 async function fetchAndRender(url: string, button: HTMLButtonElement, output: HTMLElement, loadingLabel: string): Promise<void> {
   const emptyState = output.dataset.empty || 'No data loaded yet.';
   setButtonBusy(button, true);
@@ -91,8 +102,15 @@ async function fetchAndRender(url: string, button: HTMLButtonElement, output: HT
   setResultState(output, 'loading');
   showToast(`Loading ${loadingLabel.toLowerCase()}...`);
   try {
-    const response = await fetch(url, { headers: { Accept: 'application/json, text/plain' } });
-    if (!response.ok) throw new Error(`Request failed: ${response.status} ${response.statusText}`.trim());
+    const headers: Record<string, string> = {
+      'Accept': 'application/json, text/plain',
+      ...getAuthHeader()
+    };
+    const response = await fetch(url, { headers });
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`Request failed: ${response.status} ${response.statusText} - ${errorText}`.trim());
+    }
     const contentType = response.headers.get('content-type') || '';
     const payload = contentType.includes('application/json') ? await response.json() : await response.text();
     const rendered = formatResult(payload);
@@ -117,7 +135,7 @@ async function refreshHealth(): Promise<void> {
   if (!healthStatus) return;
   healthStatus.textContent = 'Checking gateway...';
   try {
-    const response = await fetch(`${apiBaseUrl}/api/health`, { headers: { Accept: 'text/plain' } });
+    const response = await fetch(`${apiBaseUrl}/health`, { headers: { Accept: 'text/plain' } });
     if (!response.ok) throw new Error(`Gateway error: ${response.status}`);
     const message = await response.text();
     healthStatus.textContent = message.length > 48 ? 'Gateway online' : message;
@@ -152,6 +170,29 @@ function syncAll(): void {
   ]);
 }
 
+// Token Select listener to update status pill colors and text dynamically
+if (tokenSelect && authStatusPill) {
+  tokenSelect.addEventListener('change', () => {
+    const val = tokenSelect.value;
+    if (val === 'valid') {
+      authStatusPill.textContent = 'ACTIVE: VALID TOKEN';
+      authStatusPill.style.background = 'rgba(74, 212, 192, 0.1)';
+      authStatusPill.style.color = 'var(--accent-2)';
+      authStatusPill.style.borderColor = 'rgba(74, 212, 192, 0.3)';
+    } else if (val === 'invalid') {
+      authStatusPill.textContent = 'ACTIVE: INVALID TOKEN';
+      authStatusPill.style.background = 'rgba(255, 111, 127, 0.1)';
+      authStatusPill.style.color = 'var(--danger)';
+      authStatusPill.style.borderColor = 'rgba(255, 111, 127, 0.3)';
+    } else {
+      authStatusPill.textContent = 'NO TOKEN (PUBLIC ONLY)';
+      authStatusPill.style.background = 'rgba(255, 191, 134, 0.1)';
+      authStatusPill.style.color = 'var(--accent-3)';
+      authStatusPill.style.borderColor = 'rgba(255, 191, 134, 0.3)';
+    }
+  });
+}
+
 bindService('snapshot');
 bindService('patients');
 bindService('labs');
@@ -163,3 +204,5 @@ if (healthBtn) healthBtn.addEventListener('click', () => void refreshHealth());
 updateClock();
 window.setInterval(updateClock, 1000);
 void refreshHealth();
+
+export {};

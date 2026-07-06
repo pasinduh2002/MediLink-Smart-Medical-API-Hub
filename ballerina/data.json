@@ -1,20 +1,280 @@
 {
   "patients": [
-    {"id": 1, "name": "John Doe", "condition": "Diabetes"},
-    {"id": 2, "name": "Jane Smith", "condition": "Hypertension"},
-    {"id": 3, "name": "Amaya Perera", "condition": "Asthma"},
-    {"id": 4, "name": "Nimal Fernando", "condition": "Routine Checkup"}
+    {
+      "resourceType": "Patient",
+      "id": "1",
+      "active": true,
+      "name": [
+        {
+          "use": "official",
+          "text": "John Doe",
+          "family": "Doe",
+          "given": ["John"]
+        }
+      ],
+      "gender": "male",
+      "birthDate": "1980-05-12",
+      "managingOrganization": {
+        "display": "MediLink Central Hospital"
+      },
+      "conditionSummary": "Diabetes mellitus type 2"
+    },
+    {
+      "resourceType": "Patient",
+      "id": "2",
+      "active": true,
+      "name": [
+        {
+          "use": "official",
+          "text": "Jane Smith",
+          "family": "Smith",
+          "given": ["Jane"]
+        }
+      ],
+      "gender": "female",
+      "birthDate": "1975-09-20",
+      "managingOrganization": {
+        "display": "MediLink Central Hospital"
+      },
+      "conditionSummary": "Essential hypertension"
+    },
+    {
+      "resourceType": "Patient",
+      "id": "3",
+      "active": true,
+      "name": [
+        {
+          "use": "official",
+          "text": "Amaya Perera",
+          "family": "Perera",
+          "given": ["Amaya"]
+        }
+      ],
+      "gender": "female",
+      "birthDate": "1995-11-04",
+      "managingOrganization": {
+        "display": "MediLink Central Hospital"
+      },
+      "conditionSummary": "Mild intermittent asthma"
+    },
+    {
+      "resourceType": "Patient",
+      "id": "4",
+      "active": true,
+      "name": [
+        {
+          "use": "official",
+          "text": "Nimal Fernando",
+          "family": "Fernando",
+          "given": ["Nimal"]
+        }
+      ],
+      "gender": "male",
+      "birthDate": "1968-03-15",
+      "managingOrganization": {
+        "display": "MediLink Central Hospital"
+      },
+      "conditionSummary": "Routine annual health assessment"
+    }
   ],
   "labs": [
-    {"patientId": 1, "report": "Blood Test", "status": "Completed"},
-    {"patientId": 2, "report": "X-Ray", "status": "Pending"},
-    {"patientId": 3, "report": "Spirometry", "status": "Completed"},
-    {"patientId": 4, "report": "Urine Analysis", "status": "In Progress"}
+    {
+      "resourceType": "DiagnosticReport",
+      "id": "dr-1",
+      "status": "final",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "29308-4",
+            "display": "Blood Test"
+          }
+        ],
+        "text": "HbA1c Blood Test"
+      },
+      "subject": {
+        "reference": "Patient/1",
+        "display": "John Doe"
+      },
+      "effectiveDateTime": "2026-07-01T10:00:00Z",
+      "issued": "2026-07-01T12:00:00Z",
+      "conclusion": "HbA1c level is 6.8%, indicating controlled diabetes."
+    },
+    {
+      "resourceType": "DiagnosticReport",
+      "id": "dr-2",
+      "status": "registered",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "36319-2",
+            "display": "X-Ray Chest"
+          }
+        ],
+        "text": "Chest X-Ray"
+      },
+      "subject": {
+        "reference": "Patient/2",
+        "display": "Jane Smith"
+      },
+      "effectiveDateTime": "2026-07-05T08:15:00Z",
+      "issued": "2026-07-05T09:00:00Z",
+      "conclusion": "Pending formal radiologist review."
+    },
+    {
+      "resourceType": "DiagnosticReport",
+      "id": "dr-3",
+      "status": "final",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "19926-5",
+            "display": "Spirometry"
+          }
+        ],
+        "text": "Pulmonary Function Test (Spirometry)"
+      },
+      "subject": {
+        "reference": "Patient/3",
+        "display": "Amaya Perera"
+      },
+      "effectiveDateTime": "2026-06-28T11:30:00Z",
+      "issued": "2026-06-28T13:00:00Z",
+      "conclusion": "FEV1/FVC ratio is 78%, normal lung function."
+    },
+    {
+      "resourceType": "DiagnosticReport",
+      "id": "dr-4",
+      "status": "partial",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "24357-6",
+            "display": "Urinalysis"
+          }
+        ],
+        "text": "Urinalysis Panel"
+      },
+      "subject": {
+        "reference": "Patient/4",
+        "display": "Nimal Fernando"
+      },
+      "effectiveDateTime": "2026-07-06T07:00:00Z",
+      "issued": "2026-07-06T09:30:00Z",
+      "conclusion": "Partial results: Specific gravity normal, chemical screening in progress."
+    }
   ],
   "pharmacy": [
-    {"medicine": "Metformin", "stock": 20},
-    {"medicine": "Amlodipine", "stock": 5},
-    {"medicine": "Salbutamol", "stock": 13},
-    {"medicine": "Paracetamol", "stock": 42}
+    {
+      "resourceType": "MedicationRequest",
+      "id": "mr-1",
+      "status": "active",
+      "intent": "order",
+      "medicationCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "860975",
+            "display": "Metformin"
+          }
+        ],
+        "text": "Metformin 500mg tablets"
+      },
+      "subject": {
+        "reference": "Patient/1",
+        "display": "John Doe"
+      },
+      "authoredOn": "2026-06-25T08:30:00Z",
+      "dispenseRequest": {
+        "quantity": {
+          "value": 20,
+          "unit": "tablets"
+        }
+      }
+    },
+    {
+      "resourceType": "MedicationRequest",
+      "id": "mr-2",
+      "status": "active",
+      "intent": "order",
+      "medicationCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "197361",
+            "display": "Amlodipine"
+          }
+        ],
+        "text": "Amlodipine 5mg tablets"
+      },
+      "subject": {
+        "reference": "Patient/2",
+        "display": "Jane Smith"
+      },
+      "authoredOn": "2026-07-02T14:15:00Z",
+      "dispenseRequest": {
+        "quantity": {
+          "value": 5,
+          "unit": "tablets"
+        }
+      }
+    },
+    {
+      "resourceType": "MedicationRequest",
+      "id": "mr-3",
+      "status": "active",
+      "intent": "order",
+      "medicationCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "219483",
+            "display": "Salbutamol"
+          }
+        ],
+        "text": "Salbutamol 100mcg Inhaler"
+      },
+      "subject": {
+        "reference": "Patient/3",
+        "display": "Amaya Perera"
+      },
+      "authoredOn": "2026-06-30T10:00:00Z",
+      "dispenseRequest": {
+        "quantity": {
+          "value": 13,
+          "unit": "inhalers"
+        }
+      }
+    },
+    {
+      "resourceType": "MedicationRequest",
+      "id": "mr-4",
+      "status": "completed",
+      "intent": "order",
+      "medicationCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "322242",
+            "display": "Paracetamol"
+          }
+        ],
+        "text": "Paracetamol 500mg tablets"
+      },
+      "subject": {
+        "reference": "Patient/4",
+        "display": "Nimal Fernando"
+      },
+      "authoredOn": "2026-07-06T08:00:00Z",
+      "dispenseRequest": {
+        "quantity": {
+          "value": 42,
+          "unit": "tablets"
+        }
+      }
+    }
   ]
 }

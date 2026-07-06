@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body data-api-base="http://localhost:9090">
+<body data-api-base="http://localhost:9090/api/v1">
   <div class="backdrop backdrop-a" aria-hidden="true"></div>
   <div class="backdrop backdrop-b" aria-hidden="true"></div>
   <div class="backdrop backdrop-c" aria-hidden="true"></div>
@@ -42,6 +42,18 @@
         <div class="hero-actions">
           <button class="action action-primary" id="syncAllBtn" type="button">Sync all services</button>
           <button class="action action-ghost" id="healthBtn" type="button">Check gateway health</button>
+        </div>
+
+        <div class="security-console" style="margin-top: 1.5rem; padding: 1rem; background: rgba(9, 26, 40, 0.5); border: 1px solid var(--border); border-radius: 1rem;">
+          <p class="card-kicker" style="font-size: 0.65rem; color: var(--accent-3);">JWT Authorization Simulator</p>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-top: 0.5rem;">
+            <select id="tokenSelect" style="background: var(--bg-2); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 1rem; border-radius: 999px; font-family: inherit; font-size: 0.85rem; cursor: pointer; outline: none;">
+              <option value="valid">Valid JWT Token (200 OK)</option>
+              <option value="invalid">Invalid JWT Token (403 Forbidden)</option>
+              <option value="none">No Auth Token (401 Unauthorized)</option>
+            </select>
+            <span id="authStatusPill" style="font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid rgba(74, 212, 192, 0.3); background: rgba(74, 212, 192, 0.1); color: var(--accent-2);">ACTIVE: VALID TOKEN</span>
+          </div>
         </div>
 
         <div class="mini-stats" aria-label="Platform highlights">
@@ -102,7 +114,7 @@
         <p class="service-text">Inspect the full local database powering MediLink from one fast, central endpoint.</p>
         <div class="service-actions">
           <button class="action action-primary" id="btn-snapshot" type="button">Load snapshot</button>
-          <span class="service-note">GET /api/snapshot</span>
+          <span class="service-note">GET /api/v1/snapshot</span>
         </div>
         <pre class="response" id="snapshotResult" data-empty="Database snapshot will appear here." aria-live="polite"></pre>
       </article>
@@ -118,7 +130,7 @@
         <p class="service-text">Inspect patient records with a calm, precise layout that keeps core context close at hand.</p>
         <div class="service-actions">
           <button class="action action-primary" id="btn-patient" type="button">Fetch patients</button>
-          <span class="service-note">GET /api/hub/patients</span>
+          <span class="service-note">GET /api/v1/hub/patients</span>
         </div>
         <pre class="response" id="patientResult" data-empty="Patient data will appear here." aria-live="polite"></pre>
       </article>
@@ -134,7 +146,7 @@
         <p class="service-text">Monitor lab report payloads with strong contrast, subtle hierarchy, and direct action states.</p>
         <div class="service-actions">
           <button class="action action-primary" id="btn-lab" type="button">Fetch lab reports</button>
-          <span class="service-note">GET /api/hub/labs</span>
+          <span class="service-note">GET /api/v1/hub/labs</span>
         </div>
         <pre class="response" id="labResult" data-empty="Lab report data will appear here." aria-live="polite"></pre>
       </article>
@@ -150,7 +162,7 @@
         <p class="service-text">Track medicine availability in a highly readable card built for quick triage and inventory checks.</p>
         <div class="service-actions">
           <button class="action action-primary" id="btn-pharmacy" type="button">Fetch medicines</button>
-          <span class="service-note">GET /api/hub/pharmacy</span>
+          <span class="service-note">GET /api/v1/hub/pharmacy</span>
         </div>
         <pre class="response" id="pharmacyResult" data-empty="Pharmacy data will appear here." aria-live="polite"></pre>
       </article>
